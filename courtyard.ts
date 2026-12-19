@@ -7,8 +7,8 @@
 import * as THREE from "three/webgpu";
 
 const renderer = new THREE.WebGPURenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.setPixelRatio(Math.round(innerHeight * devicePixelRatio) / innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
@@ -20,8 +20,10 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9fc4e8);
 scene.fog = new THREE.Fog(0x9fc4e8, 60, 160);
 
-const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 300);
-camera.position.set(0, 1.7, -7);
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 300);
+// Start in the bright courtyard looking at the sculpture and warehouse opening,
+// so the first frame is unmistakably the scene (not the dark interior).
+camera.position.set(0, 1.7, 21);
 
 const sun = new THREE.DirectionalLight(0xfff2dd, 3.2);
 sun.position.set(18, 26, 30);
@@ -116,7 +118,7 @@ for (const [x, z, w, h] of [[-16, 34, 12, 22], [2, 40, 16, 30], [18, 34, 11, 18]
 }
 
 // First-person controls: WASD + drag look
-let yaw = Math.PI, pitch = -0.03, dragging = false, lx = 0, ly = 0;
+let yaw = 0, pitch = -0.03, dragging = false, lx = 0, ly = 0;
 const keys = new Set();
 window.addEventListener("keydown", e => keys.add(e.code));
 window.addEventListener("keyup", e => keys.delete(e.code));
@@ -130,8 +132,8 @@ window.addEventListener("pointermove", e => {
   lx = e.clientX; ly = e.clientY;
 });
 window.addEventListener("resize", () => {
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  camera.aspect = window.innerWidth / window.innerHeight;
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
 });
 
