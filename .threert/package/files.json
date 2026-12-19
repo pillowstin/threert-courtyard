@@ -2,7 +2,7 @@
  "format": 1,
  "name": "Demo 02 Courtyard RT",
  "id": "local.demo02.courtyard",
- "version": "1.0.1",
+ "version": "1.0.2",
  "renderer": "hybrid",
  "entry": "game.js",
  "html": "index.html",
@@ -15,15 +15,15 @@
  },
  "modules": {
   "game.js": {
-   "sha256": "31d2123c0f253f152499193f835ee40a32f59b6b4069a8da5df206af5ee01364",
-   "length": 5373,
+   "sha256": "9045798a135251694ceca2ccf17279428e17b4ccc5501527d8dde2df2eece535",
+   "length": 5496,
    "edits": []
   }
  },
  "files": {
   "game.js": {
-   "bytes": 5373,
-   "sha256": "31d2123c0f253f152499193f835ee40a32f59b6b4069a8da5df206af5ee01364"
+   "bytes": 5496,
+   "sha256": "9045798a135251694ceca2ccf17279428e17b4ccc5501527d8dde2df2eece535"
   },
   "index.html": {
    "bytes": 607,

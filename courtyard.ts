@@ -5,6 +5,7 @@
 // Controls: WASD move, drag to look, Shift fast. Host keys: F6 tracing,
 // F7 ray resolution, F8 reflections, F9 sampling.
 import * as THREE from "three/webgpu";
+console.log("COURTYARD-RT BOOT v1.0.2: game.js executing");
 
 const renderer = new THREE.WebGPURenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight, false);
@@ -138,7 +139,9 @@ window.addEventListener("resize", () => {
 });
 
 let last = 0;
+let courtyardFrames = 0;
 renderer.setAnimationLoop(now => {
+  if (++courtyardFrames === 1) console.log("COURTYARD-RT FIRST FRAME v1.0.2");
   const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
   last = now;
   const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 3.4) * dt;
