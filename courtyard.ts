@@ -5,7 +5,7 @@
 // Controls: WASD move, drag to look, Shift fast. Host keys: F6 tracing,
 // F7 ray resolution, F8 reflections, F9 sampling.
 import * as THREE from "three/webgpu";
-console.log("COURTYARD-RT BOOT v1.0.2: game.js executing");
+console.log("COURTYARD-RT BOOT v1.0.3: game.js executing");
 
 const renderer = new THREE.WebGPURenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight, false);
@@ -13,9 +13,13 @@ renderer.setPixelRatio(Math.round(innerHeight * devicePixelRatio) / innerHeight)
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 document.body.appendChild(renderer.domElement);
+window.addEventListener("error", e => console.log("COURTYARD-RT ERROR", e.message));
+window.addEventListener("unhandledrejection", e => console.log("COURTYARD-RT REJECTION", String(e.reason)));
 await renderer.init();
+try { renderer.backend?.device?.lost?.then(info => console.log("COURTYARD-RT DEVICE LOST", info.reason, info.message)); } catch {}
+console.log("COURTYARD-RT INIT OK", innerWidth, innerHeight, devicePixelRatio);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9fc4e8);
@@ -141,7 +145,7 @@ window.addEventListener("resize", () => {
 let last = 0;
 let courtyardFrames = 0;
 renderer.setAnimationLoop(now => {
-  if (++courtyardFrames === 1) console.log("COURTYARD-RT FIRST FRAME v1.0.2");
+  if ([1,60,300,900].includes(++courtyardFrames)) console.log("COURTYARD-RT FRAME v1.0.3");
   const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
   last = now;
   const speed = (keys.has("ShiftLeft") || keys.has("ShiftRight") ? 9 : 3.4) * dt;
