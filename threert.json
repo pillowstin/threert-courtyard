@@ -1,8 +1,8 @@
 {
   "name": "Demo 02 Courtyard RT",
   "id": "local.demo02.courtyard",
-  "version": "1.0.3",
-  "build": 4,
+  "version": "1.0.4",
+  "build": 5,
   "description": "Demo 02 courtyard rebuilt in plain WebGPURenderer for ThreeRT hybrid hardware ray tracing: metal sculpture, puddles, warehouse opening.",
   "entry": "courtyard.ts",
   "renderer": "hybrid",
